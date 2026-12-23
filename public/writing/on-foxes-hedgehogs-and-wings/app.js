@@ -337,7 +337,7 @@ async function send(text) {
   let reply = "";
   let problem = "";
   try {
-    const response = await fetch("/api/chat", {
+    const response = await fetch("api/chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ who, messages: conversation }),

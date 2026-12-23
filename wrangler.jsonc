@@ -3,10 +3,15 @@
   "main": "src/index.js",
   "compatibility_date": "2026-04-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Only this path of ryanhwangkim.com comes here. The rest stays with the personal site.
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "ryanhwangkim.com/writing/on-foxes-hedgehogs-and-wings*", "zone_name": "ryanhwangkim.com" }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/writing/on-foxes-hedgehogs-and-wings/api/*"]
   },
   // At most 12 chat messages a minute from one visitor.
   "ratelimits": [

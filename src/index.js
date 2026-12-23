@@ -1,6 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { buildSystem, isVoice } from "./prompt.js";
 
+// Where the site lives on the domain. The folders under public/ and the paths in
+// wrangler.jsonc must match it.
+const BASE = "/writing/on-foxes-hedgehogs-and-wings/";
 const MODEL = "claude-haiku-5-5";
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 4000; // per visitor message
@@ -11,7 +14,8 @@ const fail = (status, error) => Response.json({ error }, { status });
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname !== "/api/chat") return env.ASSETS.fetch(request);
+    if (url.pathname === "/") return Response.redirect(new URL(BASE, url), 302); // local use only
+    if (url.pathname !== `${BASE}api/chat`) return env.ASSETS.fetch(request);
     if (request.method !== "POST") return fail(405, "Use POST.");
     // Stops other sites from spending this key through a visitor's browser.
     if (request.headers.get("origin") !== url.origin) return fail(403, "The chat only works from its own page.");
@@ -28,7 +32,7 @@ export default {
       return fail(400, "This conversation has grown too long. Choose “Start over” to begin a new one.");
     }
 
-    const page = await env.ASSETS.fetch(new URL("/", url));
+    const page = await env.ASSETS.fetch(new URL(BASE, url));
     const system = buildSystem(body.who, await page.text());
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL });
 

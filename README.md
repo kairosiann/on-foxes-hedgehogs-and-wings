@@ -38,11 +38,7 @@ npm run deploy
 npx wrangler secret put ANTHROPIC_API_KEY
 ```
 
-The deploy prints a `workers.dev` address. To use a subdomain of a domain already on Cloudflare, add this to `wrangler.jsonc` and deploy again:
-
-```jsonc
-"routes": [{ "pattern": "wings.ryanhwangkim.com", "custom_domain": true }]
-```
+The site appears at `ryanhwangkim.com/writing/on-foxes-hedgehogs-and-wings`. The route in `wrangler.jsonc` sends only that path here, and the personal site keeps serving everything else. To move it, change the path in `wrangler.jsonc`, `BASE` in `src/index.js`, the folders under `public/`, the import in `src/prompt.js` and the canonical link in `index.html`.
 
 Anyone who finds the page can use the chat, and the key's owner pays. Each visitor is limited to about 12 messages a minute, but that does not cap the total, so set a monthly spend limit in the Claude Console as well.
 
@@ -50,12 +46,14 @@ The chat uses Claude Haiku 5.5, the cheapest current Claude model. To change the
 
 ## Edit it
 
+The page files are in `public/writing/on-foxes-hedgehogs-and-wings/`.
+
 | To change | Edit |
 |---|---|
-| The essay | The `<article>` in `public/index.html`. The chat reads the same text. |
-| A hover note | `public/notes.js`. The chat uses these too. |
+| The essay | The `<article>` in `index.html`. The chat reads the same text. |
+| A hover note | `notes.js`. The chat uses these too. |
 | Which phrase opens a note | Wrap it in `<a class="ref" data-note="name">` in the essay |
-| The cursor effect | `public/cursor.js` |
+| The cursor effect | `cursor.js` |
 | How a character thinks and talks | `src/prompt.js` |
 
 ## Test it

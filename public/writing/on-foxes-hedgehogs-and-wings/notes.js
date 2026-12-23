@@ -1,4 +1,4 @@
-// The hover notes. Used by the page (public/app.js) and by the chat (src/index.js),
+// The hover notes. Used by the page (app.js) and by the chat (src/index.js),
 // so an edit here changes both. `ask` is the question offered at the foot of a note.
 
 const zeros = [14.13, 21.02, 25.01, 30.42, 32.94];

@@ -39,7 +39,7 @@ const STEPS = [
   {
     view: "chat",
     title: "Choose who to talk to",
-    text: () => "Each voice argues from its own point of view. Choose Symposium to have them argue with each other.",
+    text: () => "Each character argues from its own point of view. Choose Symposium to have them argue with each other.",
     target: () => $(".cast"),
   },
   {
