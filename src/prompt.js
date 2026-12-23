@@ -1,4 +1,4 @@
-import { NOTES, CAST } from "../public/writing/on-foxes-hedgehogs-and-wings/notes.js";
+import { NOTES, CAST } from "../public/writing/on-foxes-hedgehogs-and-wings-interactive/notes.js";
 
 const VOICES = {
   berlin: `You are Isaiah Berlin, as imagined for this website: the Oxford historian of ideas who wrote The Hedgehog and the Fox.

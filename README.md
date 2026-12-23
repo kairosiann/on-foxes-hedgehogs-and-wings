@@ -38,7 +38,7 @@ npm run deploy
 npx wrangler secret put ANTHROPIC_API_KEY
 ```
 
-The site appears at `ryanhwangkim.com/writing/on-foxes-hedgehogs-and-wings`. The route in `wrangler.jsonc` sends only that path here, and the personal site keeps serving everything else. To move it, change the path in `wrangler.jsonc`, `BASE` in `src/index.js`, the folders under `public/`, the import in `src/prompt.js` and the canonical link in `index.html`.
+The site appears at `ryanhwangkim.com/writing/on-foxes-hedgehogs-and-wings-interactive`. The route in `wrangler.jsonc` sends only that path here, and the personal site keeps serving everything else. To move it, change the path in `wrangler.jsonc`, `BASE` in `src/index.js`, the folders under `public/`, the import in `src/prompt.js` and the canonical link in `index.html`.
 
 Anyone who finds the page can use the chat, and the key's owner pays. Each visitor is limited to about 12 messages a minute, but that does not cap the total, so set a monthly spend limit in the Claude Console as well.
 
@@ -46,7 +46,7 @@ The chat uses Claude Haiku 5.5, the cheapest current Claude model. To change the
 
 ## Edit it
 
-The page files are in `public/writing/on-foxes-hedgehogs-and-wings/`.
+The page files are in `public/writing/on-foxes-hedgehogs-and-wings-interactive/`.
 
 | To change | Edit |
 |---|---|

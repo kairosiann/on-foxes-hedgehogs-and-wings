@@ -3,7 +3,7 @@ import { buildSystem, isVoice } from "./prompt.js";
 
 // Where the site lives on the domain. The folders under public/ and the paths in
 // wrangler.jsonc must match it.
-const BASE = "/writing/on-foxes-hedgehogs-and-wings/";
+const BASE = "/writing/on-foxes-hedgehogs-and-wings-interactive/";
 const MODEL = "claude-haiku-5-5";
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 4000; // per visitor message

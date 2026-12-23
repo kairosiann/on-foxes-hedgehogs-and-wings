@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, before, beforeEach, test } from "node:test";
 import worker, { parseMessages } from "../src/index.js";
 import { buildSystem, isVoice } from "../src/prompt.js";
-import { CAST } from "../public/writing/on-foxes-hedgehogs-and-wings/notes.js";
+import { CAST } from "../public/writing/on-foxes-hedgehogs-and-wings-interactive/notes.js";
 import { createFake } from "./fake-anthropic.mjs";
 
 const PAGE = `<html><nav>Menu words</nav><article id="essay-text">
@@ -27,7 +27,7 @@ const ask = (text) => [{ role: "user", text }];
 async function chat({ body = { who: "berlin", messages: ask("Hello") }, headers = {}, env = {}, method = "POST" } = {}) {
   const pending = [];
   const response = await worker.fetch(
-    new Request(`${SITE}/writing/on-foxes-hedgehogs-and-wings/api/chat`, {
+    new Request(`${SITE}/writing/on-foxes-hedgehogs-and-wings-interactive/api/chat`, {
       method,
       headers: { origin: SITE, "content-type": "application/json", ...headers },
       body: method === "POST" ? JSON.stringify(body) : undefined,
