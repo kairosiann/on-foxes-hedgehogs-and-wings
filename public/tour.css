@@ -1,0 +1,122 @@
+/* The tour's glass panel. The tint is what keeps the text readable: it is strong enough
+   for AA contrast whatever sits beneath, so check contrast before thinning it. */
+.tour {
+  --glass: #fafbf99e;
+  --glass-solid: #fafbf9;
+  --glass-ink: #211d1a;
+  --rim-lit: #ffffff;
+  --rim-dim: #ffffff59;
+  --glow: #ffffff80;
+  --edge: #1915122e;
+  --shade: #19151238;
+  --press: #1c4a9c;
+  --press-ink: #ffffff;
+  --well: #ffffff66;
+  --spring: cubic-bezier(.3, 1.2, .4, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  .tour { --spring: linear(0, .05 4%, .19 9%, .42 16%, .66 24%, .85 32%, .97 41%, 1.02 50%, 1.032 58%, 1.024 67%, 1.008 80%, 1); }
+}
+body[data-view="chat"] .tour {
+  --glass: #261f1ac7;
+  --glass-solid: #2c2520;
+  --glass-ink: #f7ede2;
+  --rim-lit: #ffe9d6b3;
+  --rim-dim: #ffe9d61f;
+  --glow: #ffd9b814;
+  --edge: #00000080;
+  --shade: #00000094;
+  --press: #e2824e;
+  --press-ink: #191512;
+  --well: #0000002e;
+}
+
+.tour-defs { position: absolute; }
+
+.tour-panel {
+  position: fixed; inset: 0 auto auto 0; z-index: 2; /* the invitation stays under an open note */
+  width: 21rem; max-width: calc(100vw - 2rem);
+  padding: 1.3rem 1.4rem 1.2rem;
+  border-radius: 30px;
+  background: var(--glass);
+  color: var(--glass-ink);
+  -webkit-backdrop-filter: blur(9px) saturate(1.7);
+  backdrop-filter: blur(9px) saturate(1.7);
+  box-shadow:
+    inset 0 0 22px var(--glow),
+    inset 0 -8px 14px -10px var(--glow),
+    0 0 0 .5px var(--edge),
+    0 2px 6px -1px var(--shade),
+    0 18px 44px -8px var(--shade);
+  transition: transform .75s var(--spring), background-color .35s, color .35s;
+  animation: tour-arrive .5s ease-out;
+}
+.bends .tour-panel { backdrop-filter: url(#tour-lens); }
+.is-touring .tour-panel { z-index: 6; }
+.tour-panel:focus { outline: none; }
+.tour-panel:focus-visible { outline: 2px solid var(--press); outline-offset: 3px; }
+@supports (corner-shape: squircle) {
+  .tour-panel { corner-shape: superellipse(1.3); }
+}
+
+/* Light catching the rim: bright at two opposite corners, faint between them. */
+.tour-panel::before {
+  content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, var(--rim-lit), var(--rim-dim) 32%, var(--rim-dim) 66%, var(--rim-lit));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@keyframes tour-arrive { from { opacity: 0; scale: .94; } }
+
+.tour-count { margin: 0 0 .3rem; font: 400 1rem/1.2 var(--face); font-variant-numeric: tabular-nums; }
+.tour-count:empty { display: none; }
+.tour-panel h2 { margin: 0 2.25rem .35rem 0; font: 700 1.375rem/1.15 var(--face); }
+.tour-text { margin: 0; font: 400 1.0625rem/1.45 var(--body); text-wrap: pretty; }
+
+.tour-actions { display: flex; gap: .6rem; margin-top: 1rem; }
+.tour-actions button {
+  min-height: 2.75rem; padding: .3rem 1.3rem; border: 0; border-radius: 99px;
+  font: 700 1.0625rem/1.2 var(--face);
+  transition: scale .3s var(--spring), filter .15s;
+}
+.tour-next { margin-left: auto; background: var(--press); color: var(--press-ink); box-shadow: inset 0 1px 1px #ffffff66, 0 1px 3px var(--shade); }
+.tour-back { background: var(--well); color: inherit; box-shadow: inset 0 0 0 1px var(--rim-dim), 0 0 0 .5px var(--edge); }
+.tour-actions button:hover { filter: brightness(1.07); }
+.tour-actions button:active { scale: .95; }
+.tour-close {
+  position: absolute; top: .65rem; right: .7rem; width: 2.75rem; height: 2.75rem;
+  border: 0; border-radius: 99px; background: none; color: inherit; font-size: 1.5rem; line-height: 1;
+}
+.tour-close:hover { background: var(--well); }
+.tour-panel button:focus-visible { outline: 2px solid var(--glass-ink); outline-offset: 2px; }
+
+.tour-ring {
+  position: fixed; inset: 0 auto auto 0; z-index: 5; pointer-events: none;
+  border: 2px solid var(--press); border-radius: 12px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--press) 24%, transparent);
+  transition: transform .75s var(--spring), width .75s var(--spring), height .75s var(--spring);
+}
+.is-still .tour-panel, .is-still .tour-ring { transition: none; }
+
+@media (max-width: 40rem) {
+  .tour-panel { width: calc(100vw - 2rem); padding: 1.1rem 1.2rem 1rem; }
+  .tour-actions { margin-top: .8rem; }
+  /* Shorten the note so the phrase, the note and the panel fit on one screen. */
+  .touring .card.sheet { max-height: 44dvh; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .tour .tour-panel { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .tour .tour-panel { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; border: 2px solid var(--glass-ink); }
+  .tour-back { box-shadow: inset 0 0 0 2px var(--glass-ink); }
+}
+@media (forced-colors: active) {
+  .tour-panel, .tour-actions button { border: 1px solid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-panel, .tour-ring, .tour-actions button { transition: none; animation: none; }
+}
+@media print { .tour { display: none; } }

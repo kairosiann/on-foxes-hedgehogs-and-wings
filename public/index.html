@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Foxes, Hedgehogs, and Wings</title>
+<meta name="description" content="An essay by Ryan H. Kim that trades Isaiah Berlin’s fox and hedgehog for Daedalus and Icarus.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Neohellenic:ital,wght@0,400;0,700;1,400&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tour.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="tour.js"></script>
+<script type="module" src="cursor.js"></script>
+</head>
+<body data-view="essay">
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#essay" data-tab="essay" aria-current="page">Essay</a>
+  <a href="#chat" data-tab="chat">Chat</a>
+  <button type="button" id="tour-open">Guide</button>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section id="view-essay" aria-label="Essay">
+  <header class="masthead">
+    <svg class="flight" viewBox="0 0 640 210" role="img" aria-label="Two flight paths over the sea. Daedalus keeps a middle course. Icarus climbs toward the sun and falls.">
+      <circle class="sun" cx="424" cy="28" r="15"/>
+      <path class="sea" d="M0 186 q10 -9 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+      <path class="path daedalus" pathLength="1" d="M24 166 C120 156 170 112 270 108 S520 112 622 104"/>
+      <path class="path icarus" pathLength="1" d="M24 166 C130 154 180 104 262 92 S384 62 408 52 C446 38 454 100 458 180"/>
+      <text class="label daedalus" x="622" y="94" text-anchor="end">Daedalus</text>
+      <text class="label icarus" x="296" y="64" text-anchor="end">Icarus</text>
+    </svg>
+    <h1>On Foxes, Hedgehogs, and Wings</h1>
+    <p class="byline">Ryan H. Kim</p>
+    <p class="hint"><span class="hint-hover">Hover over</span><span class="hint-tap">Tap</span> any <span class="ref sample">marked phrase</span> for background.</p>
+  </header>
+
+  <article id="essay-text">
+<p>In the opening sentence of <a class="ref" data-note="berlin">The Hedgehog and the Fox</a>, the British philosopher Isaiah Berlin quoted the ancient Greek poet Archilochus: “The fox knows many things, but the hedgehog knows one big thing.” In On Grand Strategy, the Cold War historian Dr. John Lewis Gaddis crystallized this dichotomy with the example of the Persian king Xerxes I crossing the Hellespont. When his fox-like advisor Artabanus cautioned Xerxes against proceeding due to the difficulties of supplying his army and sheltering his fleet, Xerxes countered that “if you were to take account of everything … you would never do anything.”</p>
+<p>Here, Xerxes and Artabanus each understood the merits of the other’s position. However, their cognitive limitations caused them to prioritize different strategies. Indeed, this interpretation would make sense to the Russian realist author, Leo Tolstoy, who wrote in War and Peace that “only by taking infinitesimally small units for observation … and attaining to the art of integrating them … can we hope to arrive at the laws of history.” He may have been onto something when he wrote that such a summation had not occurred because “the combination of causes of phenomena is beyond the grasp of the human intellect.”</p>
+<p>I assert that the distinction between the fox and the hedgehog arises because of the sheer complexity of the real world and our limited computational capability to understand it.</p>
+<p>But what if one could integrate all the many infinitesimals? Perhaps the foundational assumptions regarding the fox and the hedgehog are the problem, and a solution lies in a new metaphor. In its place I propose the ancient Greek <a class="ref" data-note="ovid">myth of Daedalus and Icarus</a>. Whereas the fox and the hedgehog illustrate the difficulties of operating within the constraints of human understanding, the story of Daedalus and Icarus may better depict the opportunities and dilemmas that arise from acting with the aid of technology.</p>
+<p>In March 2016, <a class="ref" data-note="alphago">DeepMind’s AlphaGo</a>, a go-playing computer system, defeated the eighteen-time world champion Lee Sedol 4-1. <a class="ref" data-note="go">Go</a> was a particularly interesting hurdle as human masters had played based on accumulated intuition as the game was much too complex – it has “10 to the power of 170 possible board configurations … more than the number of atoms in the known universe.” AlphaGo proved that by sheer number crunching, artificial intelligence (AI) could defeat millenia of human intuition. In the following years, advances like <a class="ref" data-note="alphafold">Google DeepMind’s AlphaFold 2</a> demonstrated that AI systems could crack questions previously thought impossible due to their sheer complexity. In November 2026, the mathematician Levent Alpöge, leveraging Anthropic’s latest internal AI model, solved the <a class="ref" data-note="grh">Generalized Riemann Hypothesis</a> by chaining advanced insights from different areas of number theory, illustrating how AI enables individuals to simultaneously wield fox-like comprehensiveness without losing hedgehog-like direction.</p>
+<p>“Let me warn you … to take the middle way … travel between the extremes” wrote the Roman poet Ovid in <a class="ref" data-note="ovid">Book 8 of his poem The Metamorphoses</a>, as he retold the ancient story of Daedalus and Icarus. Imprisoned inside the labyrinth on the island of Crete, the sage builder Daedalus altered the ‘natural order of things’ by constructing two large pairs of artificial wings using feathers and beeswax to fashion his escape. Yet, when Icarus, the son of Daedalus, began delighting in his own flight, he disregarded his father’s warnings and soared too close to the sun. Enthralled by the artificial contraption that his father had built, he “caught laughingly at the down that blew in the passing breeze, and softened the yellow bees’-wax with his thumb.” Blinded by awe, Icarus was oblivious to the dangers and pushed the wings beyond their limit. The wax holding the feathers together began to melt and the boy fell to his death.</p>
+<p>In 1988, Nobel Prize-winning physicist Richard Feynman famously wrote “what I cannot create, I do not understand.” Both Daedalus and Icarus had access to the same technology, but only one of them really understood it and its limitations because he had built it. The other merely used it.</p>
+<p>Confronting a novel technology, the Daedalian seeks to expand his capabilities only in proportion to his understanding. He refuses to exchange clarity for speed and, in moving cautiously, risks falling permanently behind his counterpart. Conversely, the Icarian willingly allows his capabilities to outpace his understanding. By audaciously leveraging this new technology, he rapidly executes and extends the frontier of possibility, but is exposed to risk when the system fails. Akin to how Daedalus constructed wings as artificial extensions of the body to perform actions that were previously believed impossible, advanced AI models similarly serve as an artificial extension to the mind, providing astronomical computational advantages.</p>
+<p>In the myth, Ovid leaves little doubt as to which of the two dispositions he favored. However, history offers a less definitive verdict on whether the Daedalian or Icarian approach triumph. For instance, a successful example of Icarian strategy is Commander-in-Chief George Washington <a class="ref" data-note="washington">mandating smallpox variolation</a> for the entire Continental Army in 1777. Despite there being only empirical evidence of the method working, rather than risk losing his army to disease, he gambled on a technology that would only be understood a century later with significant advancement of science. But Icarian gambles don’t always work either. For example, in 2009, <a class="ref" data-note="af447">Air France Flight 447</a> highlighted the shortcomings when the airliner suffered from severe icing that led to the autopilot system failing. With the automated system inactive, the pilots struggled to take manual control due to their unfamiliarity with piloting the large aircraft without computer assistance. Ultimately, insufficient pilot training in the face of system failure led to the tragic death of all 228 on board. Much like Icarus, the pilots had entrusted themselves to artificial wings whose capabilities far exceeded their understanding of them.</p>
+<p>Similarly, history shows that Daedalian restraint also has a mixed track record. In 1884, Japanese naval physician <a class="ref" data-note="takaki">Takaki Kanehiro</a> discovered that adding barley to Japanese sailors’ predominantly white rice diet dramatically reduced the incident of beriberi, a type of nutritional disease. Here empirical evidence alone was sufficient to convince the Imperial Japanese Navy to adopt his recommendations, however insufficient to convince the Imperial Japanese Army, which cited the lack of scientific knowledge to buttress his experimental medicine. The result of their Daedalian rejection was devastating. During the First Sino-Japanese War, the Imperial Japanese Army recorded over 30,000 cases of beriberi and 2,000 deaths compared to 0 from the Imperial Japanese Navy. On the other hand, in 1983, when Soviet Lieutenant Colonel <a class="ref" data-note="petrov">Stanislav Petrov</a> received a launch warning of five American intercontinental ballistic missiles from the new Oko satellite early-warning system report, he overrode the computer system by relying on his intuition. If the United States was attempting a nuclear first strike against the Soviet Union, he reasoned, surely they would be sending orders of magnitude more missiles than were detected. Ultimately, it was Petrov’s unwillingness to blindly trust a computer system he didn’t understand caused him to stand down the attack.</p>
+<p>Though history does not definitively settle whether the Daedalian or Icarian approach triumphs, it illuminates the competing dangers against which judgement must be exercised. Time and again, the invention of novel technologies has enabled individuals to accomplish tasks beyond their innate capabilities. AI takes this acceleration one step further by enabling individuals to delegate away the process of thinking and decision making through which they acquire understanding. Thus, an individual can expand their immediate capabilities by blindly wielding AI without enhancing their underlying understanding.</p>
+<p>In the opening chapter of On Grand Strategy, Dr. Gaddis defined grand strategy as “the alignment of potentially unlimited aspirations with necessarily limited capabilities.” What made a strategy grand was the scale of what was at stake and he observed that although often applied to nation states, the concept would work for humans too.</p>
+<p>According to Dr. Gaddis, a central tenet of a grand strategy is that it must align across time, space, and scale. The fundamental difference between the Daedalian and the Icarian lies in how closely each chooses to tether their capabilities to their understanding. The Daedalian trusts only that which they can create and understand, while the Icarian is amenable to external aids as well. Thus, the diverging approaches of the Daedalian and the Icarian can also be framed as a question of alignment across time, space, and scale.</p>
+<p>Timing is central to the difference between the Daedalian and the Icarian, as AI model capabilities both continue to increase over time and the rate of improvement also accelerates. For the Icarian, this means the scope of their capabilities rapidly expands with time, but the incentive to understand those capabilities diminishes. Conversely, for the Daedalian, rapid AI model progress increases the opportunity cost the Daedalian experiences by forgoing this capabilities uplift; in return they develop greater independent competence. For example, consider a college student learning to write an eloquent essay. They could take hours agonizing over how to frame the right sentences, consider the correct word choice, and write the essay by hand. Conversely, they could formulate an outline in their head and debate with an AI model how best to encapsulate their feelings into words. By taking the Daedalian option of struggle, the student develops the muscles of formulating concrete sentences from abstract thoughts and gains an appreciation for the subtle shifts in meaning that arise from using particular words. Alternatively, by taking the Icarian approach, the student might produce an essay of comparable quality to the product of the Daedalian approach, while saving time and effort that could be redirected elsewhere.</p>
+<p>Space, too, is central to the divide between Daedalians and Icarians. AI model capabilities remain jagged, meaning that their performance varies greatly across different domains. For instance, in mathematics, AI models have unquestionably surpassed all human capabilities, while in domains like writing, AI models still have a long way to go until they eclipse the very best human writers. The question of whether to take the Daedalian or Icarian approach rests on determining what AI is good at, what one does better, what one can evaluate, and whether the most visible aspects of the work sufficiently cover the entire scope of the work, such as in the doorman fallacy. Building on the previous analogy, the college student may observe that AI models have become increasingly competent at generating thought-provoking theses and stringing together words into coherent sentences. Yet, in the pursuit of said eloquent-sounding but hollow sentences, they cede their capacity for independent thought.</p>
+<p>Lastly, scale is critical when determining whether to be Daedalian or Icarian because the sum of infinitesimally small phenomena can lead to big unexpected changes. In 2022, New York Times Magazine writer Steven Johnson expressed astonishment at <a class="ref" data-note="gpt3">GPT-3</a>’s ability to string together words into complex sentences and develop seemingly coherent arguments. Fast forward a mere eleven months and one model generation later, the New York Times technology columnist Kevin Roose reported experiencing an ‘existential crisis’ upon using <a class="ref" data-note="gpt4">GPT-4</a>. Had an elementary school student handed over all of their writing tasks to GPT-3 in 2022, over time the quality of their writing, aided by AI, would have improved, but conversely their internal competencies as a writer would have deteriorated.</p>
+<p>Our aspirations have always been unlimited, and what mattered was the problem of aligning them with our necessarily limited capabilities. But the advent and rapid improvement of AI complicates this age-old question of grand strategy: our aspirations remain unlimited, but AI is rapidly causing our capabilities to approach the unlimited as well. Now, the grand strategy is not only thinking about how to align our unlimited aspirations with virtually unlimited capabilities, but more importantly is asking how much we must understand to exercise those capabilities wisely.</p>
+<p><a class="ref" data-note="berlin">Berlin’s foxes and hedgehogs</a> helped understand competing attitudes toward knowledge and human constraints. <a class="ref" data-note="grh">Alpöge’s work with Claude</a> demonstrates how humans can simultaneously know the terrain better than any fox and remain just as goal-oriented as the best hedgehog. The question ahead is whether and if so, by how much, we should let our capabilities outpace our understanding. Solving that alignment problem will require the grandest strategy that humanity will face in the coming years.</p>
+  </article>
+
+  <p class="onward"><a href="#chat">Argue with the cast</a></p>
+</section>
+
+<section id="view-chat" aria-label="Chat" hidden>
+  <h2 class="chat-title">Argue with the cast</h2>
+  <div class="cast" role="group" aria-label="Choose who to talk to"></div>
+  <div class="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+  <form class="composer">
+    <label class="visually-hidden" for="say">Your message</label>
+    <textarea id="say" rows="1" maxlength="4000" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p class="fine">Voices generated by Claude from Berlin’s essay, Ovid and this one. None of it is a real quotation. <button type="button" class="restart">Start over</button></p>
+</section>
+
+</main>
+
+<aside class="card" role="dialog" aria-labelledby="card-title" tabindex="-1" hidden>
+  <button type="button" class="card-close" aria-label="Close note">×</button>
+  <h2 id="card-title"></h2>
+  <div class="card-body"></div>
+  <p class="card-source"></p>
+  <button type="button" class="card-ask"></button>
+</aside>
+</body>
+</html>
